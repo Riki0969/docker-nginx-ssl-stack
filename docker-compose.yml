@@ -1,0 +1,96 @@
+# Nginx reverse proxy + automatic Let's Encrypt certificates + example app.
+#
+#   cp .env.example .env   # set DOMAIN and LETSENCRYPT_EMAIL
+#   docker compose up -d
+#
+# Any container on the "proxy" network with VIRTUAL_HOST / LETSENCRYPT_HOST
+# environment variables is published automatically with HTTPS.
+
+name: webstack
+
+services:
+  nginx-proxy:
+    image: nginxproxy/nginx-proxy:1.11
+    container_name: nginx-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      # Do not expose the nginx version
+      SERVER_TOKENS: "off"
+    volumes:
+      - certs:/etc/nginx/certs:ro
+      - vhost:/etc/nginx/vhost.d
+      - html:/usr/share/nginx/html
+      - ./nginx/conf.d/custom.conf:/etc/nginx/conf.d/custom.conf:ro
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+    networks:
+      - proxy
+    labels:
+      com.github.nginx-proxy.nginx: "true"
+    logging: &default-logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  acme-companion:
+    image: nginxproxy/acme-companion:2.8
+    container_name: acme-companion
+    restart: unless-stopped
+    depends_on:
+      - nginx-proxy
+    environment:
+      DEFAULT_EMAIL: ${LETSENCRYPT_EMAIL:?set LETSENCRYPT_EMAIL in .env}
+      NGINX_PROXY_CONTAINER: nginx-proxy
+      # Use the staging CA while testing to avoid Let's Encrypt rate limits
+      ACME_CA_URI: ${ACME_CA_URI:-https://acme-v02.api.letsencrypt.org/directory}
+    volumes:
+      - certs:/etc/nginx/certs
+      - vhost:/etc/nginx/vhost.d
+      - html:/usr/share/nginx/html
+      - acme:/etc/acme.sh
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - proxy
+    logging: *default-logging
+
+  app:
+    build: ./app
+    image: webstack-demo-app:latest
+    restart: unless-stopped
+    expose:
+      - "8000"
+    environment:
+      VIRTUAL_HOST: ${DOMAIN:?set DOMAIN in .env}
+      VIRTUAL_PORT: "8000"
+      LETSENCRYPT_HOST: ${DOMAIN}
+      APP_NAME: ${APP_NAME:-Demo app}
+    volumes:
+      - app-data:/data
+    networks:
+      - proxy
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging: *default-logging
+
+volumes:
+  certs:
+  vhost:
+  html:
+  acme:
+  app-data:
+
+networks:
+  proxy:
+    name: proxy

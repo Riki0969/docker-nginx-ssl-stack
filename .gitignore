@@ -1,0 +1,20 @@
+# Secrets and local settings
+.env
+!.env.example
+
+# Backups and logs
+backups/
+*.tar.gz
+*.sha256
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
