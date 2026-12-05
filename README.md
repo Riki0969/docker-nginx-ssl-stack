@@ -223,7 +223,7 @@ restore refuses corrupted archive
 ## Need help deploying your app?
 
 I deploy web apps with Docker, Nginx and HTTPS on VPS (Hetzner, DigitalOcean, OVH, AWS Lightsail...), including backups and monitoring.
-Contact me on [Fiverr](https://www.fiverr.com/YOUR_FIVERR_USERNAME) or [Upwork](https://www.upwork.com/freelancers/YOUR_UPWORK_ID).
+Contact me on [Fiverr](https://www.fiverr.com/matrix0393) or [Upwork](https://www.upwork.com/freelancers/~01a4c7bf7079392d3d).
 
 ## License
 
