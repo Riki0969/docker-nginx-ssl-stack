@@ -1,6 +1,6 @@
 # docker-nginx-ssl-stack
 
-[![ci](https://github.com/Riki0969/docker-nginx-ssl-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/Riki0969/docker-nginx-ssl-stack/actions/workflows/ci.yml)
+[![ci](https://github.com/riccardocosta-dev/docker-nginx-ssl-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/riccardocosta-dev/docker-nginx-ssl-stack/actions/workflows/ci.yml)
 ![Docker Compose](https://img.shields.io/badge/docker-compose-2496ED?logo=docker&logoColor=white)
 ![Nginx](https://img.shields.io/badge/nginx-reverse%20proxy-009639?logo=nginx&logoColor=white)
 ![Let's Encrypt](https://img.shields.io/badge/Let's%20Encrypt-auto%20SSL-003A70?logo=letsencrypt&logoColor=white)
@@ -57,12 +57,12 @@ Point a domain to your server, set two variables, run `docker compose up -d` and
 - A **domain or subdomain** with an `A` (and optionally `AAAA`) record pointing to the server
 - Ports **80 and 443** open (e.g. `sudo ufw allow 80/tcp && sudo ufw allow 443/tcp`)
 
-> New server? Secure it first with [linux-server-hardening](https://github.com/Riki0969/linux-server-hardening).
+> New server? Secure it first with [linux-server-hardening](https://github.com/riccardocosta-dev/linux-server-hardening).
 
 ## Quick start
 
 ```bash
-git clone https://github.com/Riki0969/docker-nginx-ssl-stack.git
+git clone https://github.com/riccardocosta-dev/docker-nginx-ssl-stack.git
 cd docker-nginx-ssl-stack
 
 cp .env.example .env
@@ -142,7 +142,7 @@ sudo crontab -e
 0 3 * * * /opt/docker-nginx-ssl-stack/scripts/backup-volumes.sh --dest /var/backups/webstack --keep 14 --pause
 ```
 
-Copy the backup folder off the server too (a backup on the same disk is not a backup). The [`folder_backup.py`](https://github.com/Riki0969/python-automation-toolkit) script in my automation toolkit uploads it to S3-compatible storage or SFTP.
+Copy the backup folder off the server too (a backup on the same disk is not a backup). The [`folder_backup.py`](https://github.com/riccardocosta-dev/python-automation-toolkit) script in my automation toolkit uploads it to S3-compatible storage or SFTP.
 
 ### Example output
 
@@ -216,9 +216,9 @@ restore refuses corrupted archive
 
 ## Related projects
 
-- [vps-setup-checklist](https://github.com/Riki0969/vps-setup-checklist): full VPS setup guide (this stack is step 7)
-- [linux-server-hardening](https://github.com/Riki0969/linux-server-hardening): secure the server before deploying
-- [python-automation-toolkit](https://github.com/Riki0969/python-automation-toolkit): uptime alerts on Telegram and off-site backups
+- [vps-setup-checklist](https://github.com/riccardocosta-dev/vps-setup-checklist): full VPS setup guide (this stack is step 7)
+- [linux-server-hardening](https://github.com/riccardocosta-dev/linux-server-hardening): secure the server before deploying
+- [python-automation-toolkit](https://github.com/riccardocosta-dev/python-automation-toolkit): uptime alerts on Telegram and off-site backups
 
 ## Need help deploying your app?
 
